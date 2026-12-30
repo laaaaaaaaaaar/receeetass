@@ -548,4 +548,8 @@ page();C=load(CK);if(!location.hash&&!load(DK)&&!C){$('ini').hidden=false;resto(
  try{window.claude?.use('assets').then(a=>assets=a).catch(()=>{});window.claude?.use('downloads').then(d=>bajar=d).catch(()=>{});db=await window.claude?.use('db');if(!db){clearTimeout(t);return no('Este navegador no deja guardar')}
   db.collection('recetas').onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(t);const first=!ready;ready=true;const D=s.docs.map(d=>({...d.data(),id:d.id})),mr=D.find(d=>d.id==='misifu')?.ropa;RO=mr&&typeof mr==='object'?mr:{};if(first)setTimeout(()=>{$('inm').innerHTML=chef()});const n=D.find(d=>d.id==='nevera');TE=new Set((Array.isArray(n?.tengo)?n.tengo:[]).filter(k=>typeof k==='string'&&(ING[k]||k[0]==='~')));L=D.filter(d=>d.id!=='nevera'&&typeof d.name==='string');const y=scrollY,f=document.activeElement?.id==='bus';if(!f)draw();scrollTo(0,y);if(first){const d=load(DK),r=d?.id&&L.find(r=>r.id===d.id);if(d?.v?.n&&(!d.id||r))abrir(r||null,false,d.v);else if(C){if(rec())abreC();else{C=null;guardaC()}}}},()=>{clearTimeout(t);no('No puedo abrir tu recetario ahora')})
  }catch{clearTimeout(t);no('No puedo abrir tu recetario ahora')}})();
-}</script></body></html>
+}</script><script>
+/* al abrir (o volver) mira si hay versión nueva y se actualiza sola, sin tocar los datos */
+{const VER_APP="20261230.2";let ult=0;const libre=()=>!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''),mira=async()=>{if(document.hidden||Date.now()-ult<6e4)return;ult=Date.now();try{const t=await(await fetch(location.pathname,{cache:'reload'})).text(),n=/VER_APP="([\d.]+)"/.exec(t)?.[1];if(!n||n<=VER_APP||!libre())return;let ya;try{ya=sessionStorage.getItem('ver')===n;sessionStorage.setItem('ver',n)}catch{ya=true}if(!ya)location.reload()}catch{}};setTimeout(mira,900);document.addEventListener('visibilitychange',mira)}
+</script>
+</body></html>
